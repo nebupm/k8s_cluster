@@ -10,7 +10,6 @@ This project automates the deployment of high-availability Kubernetes clusters o
   - `manage_cluster.sh`: Cluster lifecycle management (provision, start, stop, list) and inventory generation.
   - `get_kubeconfig.sh`: Helper to extract `admin.conf` from the cluster manager.
   - `delete_nodes.sh`: Safe node removal script.
-- **`k8s_app/`**: Sample applications for deployment testing.
 
 ## 🏗️ Architecture
 
@@ -399,8 +398,8 @@ argocd repo add https://github.com/your-username/k8s_cluster --username your-use
 3. **Handle Security Warning:**
    The dashboard uses a self-signed certificate. In Chrome/Edge/Safari, click **Advanced** and then **Proceed to localhost (unsafe)**.
 4. **Login:**
-   -   **Username:** `admin`
-   -   **Password:** (The password retrieved earlier via `kubectl -n argocd get secret argocd-initial-admin-secret...`)
+   - **Username:** `admin`
+   - **Password:** (The password retrieved earlier via `kubectl -n argocd get secret argocd-initial-admin-secret...`)
 
 ### 4. Deploy Sample Application (mdviewer)
 
