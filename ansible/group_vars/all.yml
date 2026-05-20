@@ -1,0 +1,6 @@
+# group_vars/all.yml
+k8s_version: "1.30"
+pod_network_cidr: "10.244.0.0/16" # Flannel default
+containerd_version: "1.7.15"
+kubernetes_apt_repo: "https://pkgs.k8s.io/core:/stable:/v1.30/deb/"
+kubernetes_key_url: "https://pkgs.k8s.io/core:/stable:/v1.30/deb/Release.key"
