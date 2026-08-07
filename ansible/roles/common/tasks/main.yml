@@ -37,6 +37,33 @@
     - { name: 'net.bridge.bridge-nf-call-ip6tables', value: '1' }
     - { name: 'net.ipv4.ip_forward', value: '1' }
 
+- name: Install chrony
+  apt:
+    name: chrony
+    state: present
+    update_cache: yes
+
+- name: Configure chrony to sync with host
+  lineinfile:
+    path: /etc/chrony/chrony.conf
+    line: "server {{ ansible_default_ipv4.gateway }} iburst prefer"
+    insertafter: "^# Welcome to the chrony configuration file"
+    state: present
+  register: chrony_config
+
+- name: Restart chrony if config changed
+  systemd:
+    name: chrony
+    state: restarted
+  when: chrony_config.changed
+
+- name: Force time synchronization
+  command: chronyc -a makestep
+  become: yes
+  ignore_errors: yes
+  register: time_sync
+  changed_when: "'200 OK' in time_sync.stdout"
+
 - name: Install dependencies
   apt:
     name:

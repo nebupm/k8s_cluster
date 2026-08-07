@@ -26,6 +26,34 @@ This project automates the deployment of high-availability Kubernetes clusters o
 
 ---
 
+## 🕒 Time Synchronization & Stability
+
+Kubernetes relies heavily on precise time synchronization across all nodes. Without it, the cluster can experience critical failures, including:
+- **Certificate Validation**: Kubelet and other components will fail to authenticate if system time falls outside the validity window of TLS certificates.
+- **Repository Failures**: Package managers like `apt` will reject metadata (Release files) marked as "not valid yet" if the VM clock is behind the repository server.
+- **Log Aggregation**: Timestamps from different nodes will be inconsistent, making debugging near impossible.
+- **Distributed Scheduling**: Features like CronJobs and TTL controllers depend on a consistent view of time.
+
+### 🔍 Diagnosis: The "Not Valid Yet" Error
+During deployment, you may encounter an error such as:
+`E: Release file for http://... is not valid yet (invalid for another 16h 23min 38s)`
+
+This indicates the Multipass VM has drifted significantly behind the host machine's time (often due to the host sleeping or VM suspension).
+
+### 🛠️ The Solution: Chrony Host-Sync
+This project implements a robust time synchronization strategy using `chrony` within the `common` Ansible role:
+
+1. **Host-as-Source**: Every VM is configured to use its default gateway (the Multipass host) as the preferred NTP server.
+2. **Dynamic Detection**: The host IP is automatically discovered via `ansible_default_ipv4.gateway`.
+3. **Immediate Correction**: The playbook uses `chronyc -a makestep` to force an immediate clock correction during setup, rather than waiting for gradual slewing.
+
+To verify sync status:
+```bash
+ansible -i inventory-k8slab.ini all -m command -a "chronyc sources"
+```
+
+---
+
 ## 🚀 Deployment Instructions
 
 ### 1. Provision VMs
