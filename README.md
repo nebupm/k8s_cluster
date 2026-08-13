@@ -153,6 +153,14 @@ Now, every time you `cd` into this directory, your terminal will automatically u
 
 ---
 
+## Installing Helm
+
+```bash
+brew install helm
+```
+
+
+
 ## 🔍 Verifying the Cluster
 
 Ensure the cluster is healthy with these commands:
@@ -221,45 +229,17 @@ If you do this frequently, then use kubectx. It turns context switching into a s
 
 ### 1. Deploy
 
+Deploy K8s dashboard using helm.
+Headlamp is a user-friendly Kubernetes UI focused on extensibility (https://headlamp.dev/)
+It has two installation types
+1. In-cluster app (using help charts)
+2. Standalone on your local machine using headlamp app. Refer https://headlamp.dev/docs/latest/getting-started/local-installation/
+
+We are going with the local machine installation.
 ```bash
-KUBECONFIG=./k8slab.kubeconfig kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.7.0/aio/deploy/recommended.yaml
+brew install --cask headlamp
 ```
-
-### 2. Create Admin User
-
-By default, the dashboard is locked down. You need to create a service account with `cluster-admin` privileges to manage the cluster.
-
-1. Apply the provided admin user configuration:
-
-   ```bash
-   KUBECONFIG=./k8slab.kubeconfig kubectl apply -f infra/dashboard-admin.yaml
-   ```
-
-2. This file creates:
-   - A **ServiceAccount** named `admin-user` in the `kubernetes-dashboard` namespace.
-   - A **ClusterRoleBinding** that attaches the `cluster-admin` role to this user.
-
-### 3. Generate Access Token
-
-After creating the user, generate a bearer token to log into the web UI:
-
-   ```bash
-   KUBECONFIG=./k8slab.kubeconfig kubectl -n kubernetes-dashboard create token admin-user
-   ```
-
-   *Copy the long character string returned; you will paste this into the Dashboard login screen.*
-
-### 4. Access UI
-
-Start the proxy and open the URL:
-
-```bash
-KUBECONFIG=./k8slab.kubeconfig kubectl proxy
-```
-
-**URL:** [http://localhost:8001/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/](http://localhost:8001/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/)
-
----
+Launch the app from the spotlight and provide the kubeconfig file when prompted.
 
 ## 📈 Scaling & Lifecycle
 

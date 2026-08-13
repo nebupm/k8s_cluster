@@ -4,16 +4,6 @@
       "cpu": 1,
       "memory": "2G",
       "disk": "10G"
-    },
-    "2": {
-      "cpu": 1,
-      "memory": "2G",
-      "disk": "10G"
-    },
-    "3": {
-      "cpu": 1,
-      "memory": "2G",
-      "disk": "10G"
     }
   },
   "worker": {
@@ -23,11 +13,6 @@
       "disk": "20G"
     },
     "2": {
-      "cpu": 2,
-      "memory": "4G",
-      "disk": "20G"
-    },
-    "3": {
       "cpu": 2,
       "memory": "4G",
       "disk": "20G"
